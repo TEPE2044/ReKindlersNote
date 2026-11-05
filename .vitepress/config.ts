@@ -32,6 +32,7 @@ const volumes = [
       { text: '模块', link: '/03-JavaScript核心补完/js-09-模块' },
       { text: 'JSON 与序列化', link: '/03-JavaScript核心补完/js-10-JSON与序列化' },
       { text: '正则基础', link: '/03-JavaScript核心补完/js-11-正则基础' },
+      { text: '遍历与拷贝', link: '/03-JavaScript核心补完/js-12-遍历与拷贝' },
     ],
   },
   {

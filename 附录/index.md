@@ -37,6 +37,7 @@
 | 09 | [模块](../03-JavaScript核心补完/js-09-模块.md) | CommonJS / ES Module、循环引用 |
 | 10 | [JSON 与序列化](../03-JavaScript核心补完/js-10-JSON与序列化.md) | stringify 丢什么、Error 处理 |
 | 11 | [正则基础](../03-JavaScript核心补完/js-11-正则基础.md) | 匹配、替换、文本验证 |
+| 12 | [遍历与拷贝](../03-JavaScript核心补完/js-12-遍历与拷贝.md) | `for...of` / `for...in` / `in`、拷贝选型 |
 
 ## 第四章 · 平台实战
 
