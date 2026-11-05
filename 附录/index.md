@@ -23,7 +23,7 @@
 | --- | --- | --- |
 | 01 | [异步与事件循环](../02-JavaScript基础补漏/js-01-异步与事件循环.md) | 同步 / 微任务 / 宏任务、`async` 必返 Promise |
 | 02 | [事件与 DOM](../02-JavaScript基础补漏/js-02-事件与DOM.md) | NodeList、捕获冒泡、事件委托 |
-| 03 | [手写三件](../02-JavaScript基础补漏/js-03-手写三件.md) | 防抖、`reduce` 初始值、浅拷贝边界 |
+| 03 | [手写防抖、浅拷贝、reduce](../02-JavaScript基础补漏/js-03-手写防抖浅拷贝reduce.md) | 防抖、`reduce` 初始值、浅拷贝边界 |
 
 ## 第三章 · JavaScript 核心补完
 
@@ -31,8 +31,8 @@
 | --- | --- | --- |
 | 04 | [作用域与闭包](../03-JavaScript核心补完/js-04-作用域与闭包.md) | `var`/`let`、闭包计数器、`once` |
 | 05 | [this 与原型链](../03-JavaScript核心补完/js-05-this与原型链.md) | 方法拆出去丢 `this`、箭头函数、`bind` |
-| 06 | [ES6 只补三处](../03-JavaScript核心补完/js-06-ES6只补三处.md) | 浅拷贝、解构默认值、展开 |
-| 07 | [类型系统只补一处](../03-JavaScript核心补完/js-07-类型系统只补一处.md) | 浮点精度、`typeof` 局限 |
+| 06 | [ES6 展开运算符、解构默认值与 Symbol 键](../03-JavaScript核心补完/js-06-ES6展开运算符解构默认值与Symbol键.md) | 浅拷贝、解构默认值、展开 |
+| 07 | [浮点精度与 typeof 局限](../03-JavaScript核心补完/js-07-浮点精度与typeof局限.md) | 浮点精度、`typeof` 局限 |
 | 08 | [错误处理](../03-JavaScript核心补完/js-08-错误处理.md) | `try/catch`、Promise 错误、超时 |
 | 09 | [模块](../03-JavaScript核心补完/js-09-模块.md) | CommonJS / ES Module、循环引用 |
 | 10 | [JSON 与序列化](../03-JavaScript核心补完/js-10-JSON与序列化.md) | stringify 丢什么、Error 处理 |

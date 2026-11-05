@@ -181,4 +181,4 @@ console.log(f());      // 非严格模式返回 undefined；严格模式抛 Type
 
 写完整份放进 `作答/03/js-05.md`。
 
-下一节：[ES6 只补三处](./js-06-ES6只补三处.md)。
+下一节：[ES6 展开运算符、解构默认值与 Symbol 键](./js-06-ES6展开运算符解构默认值与Symbol键.md)。

@@ -18,7 +18,7 @@ const volumes = [
     items: [
       { text: '异步与事件循环', link: '/02-JavaScript基础补漏/js-01-异步与事件循环' },
       { text: '事件与 DOM', link: '/02-JavaScript基础补漏/js-02-事件与DOM' },
-      { text: '手写三件', link: '/02-JavaScript基础补漏/js-03-手写三件' },
+      { text: '手写防抖、浅拷贝、reduce', link: '/02-JavaScript基础补漏/js-03-手写防抖浅拷贝reduce' },
     ],
   },
   {
@@ -26,8 +26,8 @@ const volumes = [
     items: [
       { text: '作用域与闭包', link: '/03-JavaScript核心补完/js-04-作用域与闭包' },
       { text: 'this 与原型链', link: '/03-JavaScript核心补完/js-05-this与原型链' },
-      { text: 'ES6 只补三处', link: '/03-JavaScript核心补完/js-06-ES6只补三处' },
-      { text: '类型系统只补一处', link: '/03-JavaScript核心补完/js-07-类型系统只补一处' },
+      { text: 'ES6 展开运算符、解构默认值与 Symbol 键', link: '/03-JavaScript核心补完/js-06-ES6展开运算符解构默认值与Symbol键' },
+      { text: '浮点精度与 typeof 局限', link: '/03-JavaScript核心补完/js-07-浮点精度与typeof局限' },
       { text: '错误处理', link: '/03-JavaScript核心补完/js-08-错误处理' },
       { text: '模块', link: '/03-JavaScript核心补完/js-09-模块' },
       { text: 'JSON 与序列化', link: '/03-JavaScript核心补完/js-10-JSON与序列化' },

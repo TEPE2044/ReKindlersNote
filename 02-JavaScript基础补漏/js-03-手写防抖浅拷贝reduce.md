@@ -1,4 +1,4 @@
-﻿# 第二章 · JavaScript 03：手写三件
+﻿# 第二章 · JavaScript 03：手写防抖、浅拷贝、reduce
 
 > 防抖、`reduce`、浅拷贝，东西不难，但每次手写都停在第一步。
 
