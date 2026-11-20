@@ -42,7 +42,7 @@ el.addEventListener("click", fn, false); // 冒泡阶段执行（默认）
 外层捕获 -> 内层捕获 -> 内层冒泡 -> 外层冒泡
 ```
 
-先捕获，后冒泡。同一个元素上如果同时绑了捕获和冒泡，按注册顺序执行。
+先捕获，后冒泡。同一个元素上如果同时绑了捕获和冒泡，**捕获先执行**——阶段优先，注册顺序只在同一阶段内部起作用（浏览器实测：目标元素上后注册的捕获回调，先于先注册的冒泡回调）。
 
 ## 事件委托
 
@@ -102,18 +102,25 @@ console.log(Array.isArray(toArray(fake))); // true
 console.log(toArray(fake).length);          // 2
 ```
 
-提示：不要依赖 DOM，用 `Array.from` 或展开运算符都可以。
+提示：不要依赖 DOM。验收的 `fake` 只有下标和 `length`，没有 `Symbol.iterator`——只能用 `Array.from`，用展开运算符会直接抛 `TypeError`。
 
 **Q2.** 写一个 `delegate(parent, selector, event, callback)`，事件委托函数。当 `parent` 内部的 `selector` 元素触发 `event` 时，执行 `callback`。
 
-验收（在浏览器控制台或 Node 里写个伪 parent 对象测试）：
+验收（浏览器控制台整段粘贴执行）：
 
 ```js
-const parent = /* 你的 DOM 或 mock 对象 */;
-delegate(parent, "button", "click", (el, e) => {
-  console.log("命中", el);
-});
-// 模拟点击 parent 内部一个 button，callback 应该被执行
+document.body.innerHTML =
+  '<div id="parent"><button id="b1"><span id="s1">删除</span></button><p id="p1">普通文本</p></div>';
+
+const hits = [];
+delegate(document.getElementById("parent"), "button", "click", (el) => hits.push(el.id));
+
+document.getElementById("b1").click(); // 直接点按钮
+document.getElementById("s1").click(); // 点按钮里的 span
+document.getElementById("p1").click(); // 点非按钮元素
+
+console.log(hits.length);    // 2
+console.log(hits.join(",")); // b1,b1
 ```
 
 提示：绑在 `parent` 上，通过 `e.target.closest(selector)` 判断。
@@ -127,7 +134,7 @@ inner.addEventListener("click", () => console.log("inner 冒泡"), false);
 inner.addEventListener("click", () => console.log("inner 捕获"), true);
 ```
 
-提示：先捕获，后冒泡。同一元素上按注册顺序。
+提示：先捕获，后冒泡。同一元素上捕获先于冒泡，不管谁先注册。
 
 ---
 
@@ -136,7 +143,7 @@ inner.addEventListener("click", () => console.log("inner 捕获"), true);
 <details>
 <summary>Q1 验收要点</summary>
 
-- 用 `Array.from(nodeList)` 转换。展开运算符 `[...nodeList]` 也可以，但 `Array.from` 对伪数组对象更稳。
+- 用 `Array.from(nodeList)` 转换。`[...nodeList]` 只对可迭代对象成立：真实 NodeList 有 `Symbol.iterator`，能展开；验收那种普通伪数组对象（只有下标和 `length`）展开会抛 `TypeError: fake is not iterable`。所以 `Array.from` 才是通用解。
 - 返回的必须是真数组（`Array.isArray` 为 true）。
 
 </details>
@@ -146,7 +153,8 @@ inner.addEventListener("click", () => console.log("inner 捕获"), true);
 
 - 事件监听器绑在 `parent` 上，不是每个子元素。
 - 在回调里用 `e.target.closest(selector)` 找到真正匹配的元素。
-- 不要只判断 `e.target` 本身，因为点击可能落在子元素上。
+- 不要只判断 `e.target` 本身，因为点击可能落在子元素上。验收第 2 步点的是 `button` 里的 `span`：`e.target` 是 `s1`，`closest("button")` 才找得到 `b1`。只判 `e.target.tagName === "BUTTON"` 的写法 `hits.length` 会是 `1`，过不了验收。
+- 点 `p1` 不该计数——`closest("button")` 返回 `null`，直接不回调。
 - 找到匹配元素后再调用 `callback(el, e)`。
 
 </details>

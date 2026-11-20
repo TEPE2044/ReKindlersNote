@@ -84,13 +84,11 @@ function cloneConfig(obj) {
 }
 ```
 
-这个方法能处理普通对象、数组、基本类型，但会丢掉：
+这个方法能处理普通对象、数组、基本类型，但有代价：
 
-- 函数
-- `undefined`
-- 循环引用
-- Date（变成字符串）
-- RegExp（变成空对象）
+- 函数、`undefined`、`Symbol`：对应的键直接消失
+- `Date`：变成字符串；`RegExp`：变成空对象
+- 循环引用：不是丢掉，是 `JSON.stringify` 直接抛 `TypeError`
 
 平台配置里一般没有这些，够用了。但要知道边界在哪。
 
@@ -108,13 +106,29 @@ const inc = debounce(() => {
   count++;
 }, 50);
 
-inc();
-inc();
-inc();
-console.log(count); // 0，50ms 内多次触发只认最后一次
+inc();               // 0ms
+setTimeout(inc, 30); // 30ms
+setTimeout(inc, 60); // 60ms
 
 setTimeout(() => {
-  console.log(count); // 1
+  console.log(count); // 0，60ms 那次把定时器重新设了，还没到
+}, 80);
+
+setTimeout(() => {
+  console.log(count); // 1，只认最后一次
+}, 130);
+```
+
+调用故意错开——三次挤在同一时刻的话，「不清定时器、只认第一次」的错法也能全绿。
+
+再验一段 `this` 和参数透传：
+
+```js
+const panel = { n: 0 };
+const add = debounce(function (v) { this.n += v; }, 50);
+add.call(panel, 3);
+setTimeout(() => {
+  console.log(panel.n); // 3，this 和参数都到位
 }, 100);
 ```
 
@@ -134,6 +148,20 @@ console.log(groupBy(users, "role"));
 ```
 
 **Q3.** 写一个 `shallowClone(obj)`，用 `Object.assign` 或展开实现。然后写一个测试，证明嵌套对象会被共享引用。
+
+验收：
+
+```js
+const a = { x: 1, y: { z: 2 } };
+const b = shallowClone(a);
+
+b.y.z = 99;
+console.log(a.y.z);       // 99，嵌套对象被共享
+console.log(a.y === b.y); // true，同一个引用
+
+b.x = 5;
+console.log(a.x);         // 1，顶层不共享
+```
 
 ---
 
