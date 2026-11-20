@@ -86,7 +86,7 @@ await expect(page.getByText("已保存")).toBeVisible();
 
 **Q1.** 写一段 Playwright 测试，打开 `https://example.com`，点击 "More information..." 链接，断言新页面 URL 包含 `iana.org`。
 
-验收：运行 `npx playwright test` 后输出 `1 passed`，**并且**你的代码里必须有 `expect(page).toHaveURL(/iana\.org/` 这一条断言。只写 `goto` + `click` 不写任何断言，同样会 `1 passed`——通过数证明不了断言存在。
+验收：运行 `npx playwright test` 后输出 `1 passed`，**并且**你的代码里必须有 `expect(page).toHaveURL(/iana\.org/)` 这一条断言。只写 `goto` + `click` 不写任何断言，同样会 `1 passed`——通过数证明不了断言存在。
 
 自查两条：每个 `page` 操作和 `expect` 前面都有 `await`；代码里没有 `waitForTimeout`。
 
