@@ -76,6 +76,7 @@ console.log(typeof Promise.resolve()); // object
 ```js
 assertRoughly(0.1 + 0.2, 0.3);       // 不抛
 assertRoughly(0.1 + 0.2, 0.3001);    // 抛
+assertRoughly(0, 1e-10);             // 不抛，差值恰好等于 epsilon，按"超过才抛"不算
 ```
 
 **Q2.** 写一个 `isPromise(x)`，准确判断一个值是不是 Promise。
@@ -109,7 +110,7 @@ console.log(centsToYuan(12345)); // "123.45"
 <summary>Q1 验收要点</summary>
 
 - 用 `Math.abs(actual - expected)` 算差值。
-- 差值大于等于 `epsilon` 时抛错。
+- 差值大于 `epsilon` 时抛错（`>`，和题目"超过就抛"一致：差值恰好等于 `epsilon` 不算超过）。
 - 不要把 `epsilon` 设成 0，也不要直接用 `===` 比浮点。
 
 </details>

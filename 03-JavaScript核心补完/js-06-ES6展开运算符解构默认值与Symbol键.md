@@ -92,6 +92,15 @@ console.log(mergeDefaults({}, defaults));
 
 console.log(mergeDefaults({ port: 8080, debug: null }, defaults));
 // { host: "localhost", port: 8080, debug: null }
+
+console.log(mergeDefaults({ port: undefined }, defaults));
+// { host: "localhost", port: 3000, debug: false }，undefined 等于没给，默认值生效
+
+console.log(mergeDefaults({ timeout: 5 }, defaults));
+// { host: "localhost", port: 3000, debug: false, timeout: 5 }，defaults 里没有的键要保留
+
+console.log(defaults);
+// { host: "localhost", port: 3000, debug: false }，原对象不能被改动
 ```
 
 **Q2.** 写一个 `safeClone(obj)`，只浅拷贝第一层，但保证不修改原对象。

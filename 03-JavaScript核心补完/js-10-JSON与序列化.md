@@ -103,6 +103,16 @@ const b = deepClone(a);
 
 console.log(b.x); // 1
 console.log(typeof b.fn); // undefined
+
+// 再验最锋利的边界：带环的对象
+const cyc = {};
+cyc.self = cyc;
+try {
+  deepClone(cyc);
+  console.log("没抛"); // 不该走到这一行
+} catch (e) {
+  console.log(e.constructor.name); // TypeError
+}
 ```
 
 **Q3.** 写出下面代码的输出。
@@ -132,6 +142,7 @@ console.log(JSON.stringify([1, undefined, 2]));
 - 用 `JSON.parse(JSON.stringify(obj))` 做深拷贝。
 - 普通对象和数组会被完整复制。
 - 函数、`undefined`、Symbol 等会被 JSON 丢弃，所以 `typeof b.fn` 是 `undefined`。
+- 带循环引用的对象会让 `JSON.stringify` 直接抛 `TypeError`——这是 JSON 方案的已知边界（什么时候换 `structuredClone`、什么时候手动 `new`，见 js-12 的选型表），本题不要求处理，但要知道它存在。
 
 </details>
 

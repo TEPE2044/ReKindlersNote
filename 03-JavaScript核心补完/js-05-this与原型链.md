@@ -101,10 +101,14 @@ console.log(b instanceof A);  // true
 const o = {
   n: 5,
   getN() { return this.n; },
+  greet(tag) { return tag + this.n; },
 };
 
 const f = safeBind(o, "getN");
 console.log(f()); // 5
+
+const g = safeBind(o, "greet");
+console.log(g("n=")); // "n=5"，调用时传的参数要透传，只固定 this 不够
 ```
 
 **Q2.** 用箭头函数改写下面的 `Counter`，让 `inc` 当回调传出去时 `this` 不丢。
@@ -126,6 +130,8 @@ const c = new Counter();
 setTimeout(c.inc, 0); // 这里的 this 会丢
 setTimeout(() => console.log(c.get()), 10);
 ```
+
+验收：不修改时输出 `0`（`inc` 里的 `this` 不是 `c`，加到了别的对象上，不报错但白加）；改成箭头函数绑定后输出 `1`。
 
 **Q3.** 写出下面代码的输出。
 
