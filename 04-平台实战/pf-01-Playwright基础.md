@@ -70,12 +70,13 @@ await page.getByRole("button", { name: "保存" }).click();
 await expect(page.getByText("已保存")).toBeVisible();
 ```
 
-每一步都要 `await`。漏一个 `await`，动作不会按顺序执行。
+每一步都要 `await`。漏一个 `await`，动作不会按顺序执行。不过漏了也不一定马上挂——locator 和 `expect` 自带重试，多数情况照样 `passed`，然后偶发失败查不到原因。别赌，每个都写上。
 
 ## 坑
 
 - `page.locator` 返回的 locator 是**惰性**的，每次使用都会重新查找元素。可以复用，但要知道它不是在创建那一刻就绑定到某个 DOM 节点上。
 - `await page.click("...")` 是老写法，建议用 `locator.click()`。
+- `page.goto("/record")` 这种相对路径，要求在 `playwright.config.js` 里配了 `use: { baseURL: "http://localhost:端口" }`，否则报 `Cannot navigate to invalid URL`。没配就写完整 URL。
 - 弹窗、上传文件、拖拽有专门 API，不要自己模拟鼠标事件。
 - 测试文件默认并行执行，不要假设用例之间的顺序。
 
@@ -85,7 +86,9 @@ await expect(page.getByText("已保存")).toBeVisible();
 
 **Q1.** 写一段 Playwright 测试，打开 `https://example.com`，点击 "More information..." 链接，断言新页面 URL 包含 `iana.org`。
 
-验收：运行 `npx playwright test` 后，输出中出现 `1 passed`。
+验收：运行 `npx playwright test` 后输出 `1 passed`，**并且**你的代码里必须有 `expect(page).toHaveURL(/iana\.org/` 这一条断言。只写 `goto` + `click` 不写任何断言，同样会 `1 passed`——通过数证明不了断言存在。
+
+自查两条：每个 `page` 操作和 `expect` 前面都有 `await`；代码里没有 `waitForTimeout`。
 
 提示：点击用 `getByText`，URL 断言用 `toHaveURL`，它支持正则。
 
