@@ -47,6 +47,21 @@ run done: 1 failure(s)
 
 **Q2.** 为 `step:done` 注册监听器，接收 `{ id, passed }` 并打印测试编号和结果。再移除该监听器后发布一次事件。验收：移除后不再打印。
 
+**Q3.** 不给 `"error"` 注册任何监听器，直接 `emit`，用 `try/catch` 接住；然后注册监听器再发一次。验收输出：
+
+```js
+const runner = new EventEmitter();
+try {
+  runner.emit("error", new Error("boom"));
+} catch (e) {
+  console.log("caught:", e.message); // caught: boom，没有监听器时 emit 同步抛异常
+}
+runner.on("error", (e) => console.log("handled:", e.message));
+runner.emit("error", new Error("boom")); // handled: boom，注册后正常走回调
+```
+
+坑里那条"发布 `error` 没有监听器会抛异常"，就是这一段——不是传说，是能跑出来的。
+
 ## 答案（先做完再看）
 
 <details>
@@ -54,6 +69,7 @@ run done: 1 failure(s)
 
 - Q1：保存同一个监听器函数引用；第一次处理后用 `off()` 移除它，第二次 `emit()` 不再调用。
 - Q2：用同一个监听器引用注册和移除；移除之后再 `emit()` 不应产生输出。
+- Q3：`"error"` 事件没有监听器时，`emit()` 当场同步抛出（所以 `try/catch` 接得住）；注册监听后改走回调，不再抛。
 - 事件不会排队等待未来的监听器：先 `emit()` 再 `on()`，之前的事件不会补发。
 - `EventEmitter` 仅在当前 Node 进程内工作，不提供持久化或跨进程传输。
 

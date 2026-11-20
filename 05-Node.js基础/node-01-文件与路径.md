@@ -36,31 +36,38 @@ try {
 ## 这节的坑
 
 - `readFile()` 不传编码时返回 `Buffer`；读文本时传 `"utf8"`。
-- `writeFile()` 不会自动创建缺失的父目录。
+- `writeFile()` 不会自动创建缺失的父目录，直接抛 `ENOENT`。先建目录：`mkdir(dir, { recursive: true })`，目录已存在也不报错。
 - `fs/promises` 的操作要 `await`。忘了 `await`，后续代码可能在文件写完前就继续执行。
 - 临时文件用完要清理；正式报告则不要放进临时目录。
 
 ## 练习
 
-**Q1.** 创建一个唯一的临时目录，在其中准备 `reports/2026/run-result.json`。`reports/2026` 起初不存在。把 `{ runId: "r-07", failed: 2 }` 写入文件，读回并解析 JSON，输出 `failed`，最后清理临时目录。验收输出：
+**Q1.** 创建一个唯一的临时目录，在其中准备 `reports/2026/run-result.json`。`reports/2026` 起初不存在。把 `{ runId: "r-07", failed: 2 }` 写入文件，读回并**先原样打印读到的内容**，再解析 JSON 输出 `failed`，最后清理临时目录，并用 `access()` 确认目录已不存在。验收输出：
 
 ```text
+{"runId":"r-07","failed":2}
 2
+cleaned: true
 ```
 
-**Q2.** 对路径 `reports/2026/run-result.json`，分别取得文件名和扩展名。验收输出：
+第一行就是坑里说的编码问题：传了 `"utf8"` 才是这行字符串，漏传会打印成 `Buffer(25) [...]`。第三行必须自己验证清理——不删目录就没有这行输出。
+
+**Q2.** 对路径 `reports/2026/run-result.json`，分别取得文件名和扩展名；再打印 `join("reports", "2026", "run-result.json")` 的实际结果。验收输出（Windows）：
 
 ```text
 run-result.json
 .json
+reports\2026\run-result.json
 ```
+
+第三行在 macOS / Linux 上是 `reports/2026/run-result.json`。分隔符随平台变，这就是不要手写 `/` 或 `\` 的原因。
 
 ## 答案（先做完再看）
 
 <details>
 <summary>验收要点</summary>
 
-- Q1：先创建不存在的嵌套目录，再写入并解析 JSON；完成后清理临时目录。
+- Q1：先 `mkdir(dir, { recursive: true })` 创建不存在的嵌套目录，再写入并解析 JSON；读回先原样打印（验编码），最后 `rm()` 清理并用 `access()` 确认（清理后 `access` 抛 `ENOENT`，走 catch 打印 `cleaned: true`）。
 - Q2：文件名是 `run-result.json`，扩展名是 `.json`。可以用 `path.basename()` 和 `path.extname()`。
 - 如果输出是 `Buffer`，读取文本时漏了 `"utf8"`。
 - 不要用字符串拼接路径；路径分隔符由 `node:path` 处理。
