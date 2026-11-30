@@ -1,6 +1,12 @@
 ﻿import { defineConfig } from 'vitepress'
 import { withPwa } from '@vite-pwa/vitepress'
 
+// 部署平台挂在根路径，GitHub Pages 项目站通过 DEPLOY_BASE 还原子路径，
+// 例如：DEPLOY_BASE=/ReKindlersNote/ pnpm docs:build
+const base = (process.env.DEPLOY_BASE || '/').replace(/\/?$/, '/')
+
+const withBase = (p: string) => `${base}${p.replace(/^\//, '')}`
+
 const volumes = [
   {
     text: '第一章 · 数据结构五原型',
@@ -69,8 +75,8 @@ export default withPwa(defineConfig({
   description: '持续扩展的知识库，当前以 JavaScript 为主，未来会继续收录更多语言与技术方向。',
   lang: 'zh-CN',
   cleanUrls: true,
-  // GitHub Pages 项目站：https://tepe2044.github.io/ReKindlersNote/
-  base: '/ReKindlersNote/',
+  // 默认根路径部署；GitHub Pages 项目站：https://tepe2044.github.io/ReKindlersNote/
+  base,
 
   // Only internal project documents are excluded. Lesson Markdown remains the source of truth.
   srcExclude: [
@@ -87,9 +93,9 @@ export default withPwa(defineConfig({
   ],
 
   head: [
-    ['link', { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/ReKindlersNote/favicon-32.png' }],
-    ['link', { rel: 'icon', type: 'image/png', sizes: '48x48', href: '/ReKindlersNote/favicon-48.png' }],
-    ['link', { rel: 'apple-touch-icon', sizes: '180x180', href: '/ReKindlersNote/apple-touch-icon.png' }],
+    ['link', { rel: 'icon', type: 'image/png', sizes: '32x32', href: withBase('favicon-32.png') }],
+    ['link', { rel: 'icon', type: 'image/png', sizes: '48x48', href: withBase('favicon-48.png') }],
+    ['link', { rel: 'apple-touch-icon', sizes: '180x180', href: withBase('apple-touch-icon.png') }],
     ['meta', { name: 'theme-color', content: '#2f776d' }],
   ],
 
@@ -101,15 +107,15 @@ export default withPwa(defineConfig({
       name: '熵减阁',
       short_name: '熵减阁',
       description: '持续扩展的知识库，当前以 JavaScript 为主，未来会继续收录更多语言与技术方向。',
-      start_url: '/ReKindlersNote/',
-      scope: '/ReKindlersNote/',
+      start_url: base,
+      scope: base,
       display: 'standalone',
       background_color: '#ffffff',
       theme_color: '#2f776d',
       icons: [
-        { src: '/ReKindlersNote/pwa-icon-192.png', sizes: '192x192', type: 'image/png' },
-        { src: '/ReKindlersNote/pwa-icon-512.png', sizes: '512x512', type: 'image/png' },
-        { src: '/ReKindlersNote/pwa-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+        { src: withBase('pwa-icon-192.png'), sizes: '192x192', type: 'image/png' },
+        { src: withBase('pwa-icon-512.png'), sizes: '512x512', type: 'image/png' },
+        { src: withBase('pwa-maskable-512.png'), sizes: '512x512', type: 'image/png', purpose: 'maskable' },
       ],
     },
     workbox: {
@@ -137,7 +143,7 @@ export default withPwa(defineConfig({
         {
           // 正文页与页面 chunk：访问过才缓存。SWR = 有缓存先秒回（离线/GH Pages 502 全免疫），
           // 后台静默校验；未访问过的走网络（离线时打不开 = 决议接受的代价）。
-          urlPattern: ({ sameOrigin, url }) => sameOrigin && url.pathname.startsWith('/ReKindlersNote/'),
+          urlPattern: ({ sameOrigin, url }) => sameOrigin && url.pathname.startsWith(base),
           handler: 'StaleWhileRevalidate',
           options: {
             cacheName: 'on-demand-pages',
